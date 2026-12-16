@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { INTEGRATIONS } from "@/content/integrations";
+import { IntegrationLogo } from "@/components/ui/IntegrationLogo";
 
 export const metadata = buildMetadata({
   title: "Integrations | WhatzBot",
@@ -35,9 +36,12 @@ export default function IntegrationsPage() {
               className="card-wb p-7 flex flex-col justify-between"
             >
               <div>
-                <span className="px-2.5 py-1 rounded-full bg-brand-100 text-brand-600 text-xs font-semibold">
-                  {int.category}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <IntegrationLogo slug={int.slug} />
+                  <span className="px-2.5 py-1 rounded-full bg-brand-100 text-brand-600 text-xs font-semibold">
+                    {int.category}
+                  </span>
+                </div>
                 <h2 className="h3-wb text-ink-950 mt-4 mb-2">{int.name}</h2>
                 <p className="text-sm text-slate-500 mb-4">{int.headline}</p>
                 <ul className="space-y-1.5">

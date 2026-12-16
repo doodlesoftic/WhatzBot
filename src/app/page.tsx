@@ -22,6 +22,7 @@ import {
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { Reveal } from "@/components/motion/Reveal";
 import { Counter } from "@/components/motion/Counter";
+import { IntegrationLogo } from "@/components/ui/IntegrationLogo";
 
 export const metadata = buildMetadata({
   title: "WhatzBot: WhatsApp, Instagram & Facebook Chatbot Platform | Zero Markup",
@@ -412,9 +413,10 @@ export default function HomePage() {
                 <Link
                   key={int.slug}
                   href={`/integrations/${int.slug}`}
-                  className="card-wb p-4 flex items-center justify-center text-center text-xs font-bold text-ink-950 min-h-[76px]"
+                  className="card-wb p-4 flex flex-col items-center justify-center text-center gap-2.5 text-xs font-bold text-ink-950 min-h-[104px]"
                 >
-                  {int.name}
+                  <IntegrationLogo slug={int.slug} size="sm" />
+                  <span>{int.name}</span>
                 </Link>
               ))}
             </div>

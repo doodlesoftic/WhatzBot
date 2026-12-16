@@ -5,6 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/content/site";
 import { INTEGRATIONS } from "@/content/integrations";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { IntegrationLogo } from "@/components/ui/IntegrationLogo";
 
 export function generateStaticParams() {
   return INTEGRATIONS.map((i) => ({ slug: i.slug }));
@@ -38,9 +39,12 @@ export default async function IntegrationDetailPage({
     <>
       <section className="bg-mesh-light section-py">
         <div className="container-wb max-w-3xl space-y-5">
-          <span className="eyebrow-wb text-brand-600">
-            {int.category} Integration
-          </span>
+          <div className="flex items-center gap-3">
+            <IntegrationLogo slug={int.slug} size="lg" />
+            <span className="eyebrow-wb text-brand-600">
+              {int.category} Integration
+            </span>
+          </div>
           <h1 className="h1-wb text-ink-950">WhatzBot + {int.name}</h1>
           <p className="text-lg text-slate-500 leading-relaxed">{int.headline}</p>
           <div className="flex flex-wrap gap-3 pt-2">
