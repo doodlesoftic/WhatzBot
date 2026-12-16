@@ -64,19 +64,6 @@ export const INTEGRATIONS_MENU = [
 
 export const FOOTER_COLUMNS = [
   {
-    title: "Product",
-    links: [
-      { label: "Features", href: "/features" },
-      { label: "Chatbot Builder", href: "/features/chatbot-builder" },
-      { label: "Shared Inbox", href: "/features/shared-inbox" },
-      { label: "Broadcasting", href: "/features/broadcasting" },
-      { label: "Catalog", href: "/features/catalog-payments" },
-      { label: "Analytics", href: "/features/analytics" },
-      { label: "AI Agent", href: "/features/ai-agent" },
-      { label: "API", href: "/features/api-webhooks" },
-    ],
-  },
-  {
     title: "Channels",
     links: CHANNELS_MENU.map((c) => ({ label: c.title, href: c.href })),
   },

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/content/site";
-import { FEATURES } from "@/content/features";
 import { CHANNELS } from "@/content/channels";
 import { INDUSTRIES } from "@/content/industries";
 import { INTEGRATIONS } from "@/content/integrations";
@@ -10,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
     "/pricing",
-    "/features",
     "/integrations",
     "/compare",
     "/about",
@@ -24,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const dynamicRoutes = [
-    ...FEATURES.map((f) => `/features/${f.slug}`),
     ...CHANNELS.map((c) => `/channels/${c.slug}`),
     ...INDUSTRIES.map((i) => `/industries/${i.slug}`),
     ...INTEGRATIONS.map((int) => `/integrations/${int.slug}`),

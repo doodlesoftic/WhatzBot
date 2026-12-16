@@ -13,7 +13,7 @@ import {
 } from "@/content/nav";
 import { trackEvent } from "@/lib/events";
 
-type MenuKey = "product" | "channels" | "industries" | "integrations" | "resources" | null;
+type MenuKey = "channels" | "industries" | "integrations" | "resources" | null;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -76,7 +76,6 @@ export function Navbar() {
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
           {(
             [
-              { key: "product", label: "Product" },
               { key: "channels", label: "Channels" },
               { key: "industries", label: "Industries" },
               { key: "integrations", label: "Integrations" },
@@ -159,47 +158,6 @@ export function Navbar() {
         </button>
 
         {/* Mega Menus */}
-        {openMenu === "product" && (
-          <div className="hidden lg:grid absolute left-0 right-0 top-full mt-2 rounded-[24px] bg-white border border-slate-200 shadow-2xl p-6 grid-cols-4 gap-6 z-50">
-            {PRODUCT_MEGA_MENU.map((col) => (
-              <div key={col.column}>
-                <p className="eyebrow-wb text-slate-500 mb-3">{col.column}</p>
-                <ul className="space-y-2.5">
-                  {col.items.map((it) => (
-                    <li key={it.href}>
-                      <Link
-                        href={it.href}
-                        onClick={() => setOpenMenu(null)}
-                        className="block p-2 -mx-2 rounded-xl hover:bg-cloud-50"
-                      >
-                        <p className="text-sm font-semibold text-ink-950">{it.title}</p>
-                        <p className="text-xs text-slate-500">{it.desc}</p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="rounded-2xl bg-ink-950 text-white p-5 flex flex-col justify-between">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-500">
-                  Platform
-                </span>
-                <p className="font-display font-bold text-lg mt-1">
-                  18 automation tools in one inbox
-                </p>
-              </div>
-              <Link
-                href="/features"
-                onClick={() => setOpenMenu(null)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-500 hover:underline mt-4"
-              >
-                See all features <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        )}
-
         {openMenu === "channels" && (
           <div className="hidden lg:grid absolute left-1/4 top-full mt-2 w-[520px] rounded-[24px] bg-white border border-slate-200 shadow-2xl p-5 grid-cols-2 gap-3 z-50">
             {CHANNELS_MENU.map((c) => (
@@ -290,7 +248,6 @@ export function Navbar() {
         <div className="lg:hidden fixed inset-0 top-[64px] z-40 bg-white flex flex-col justify-between overflow-y-auto border-t border-slate-200 p-5">
           <div className="space-y-3">
             {[
-              { label: "Features", href: "/features" },
               { label: "WhatsApp", href: "/channels/whatsapp" },
               { label: "Industries", href: "/industries/ecommerce" },
               { label: "Integrations", href: "/integrations" },
