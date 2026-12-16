@@ -114,7 +114,7 @@ export const PLANS: Plan[] = [
     tagline:
       "Built for large teams and custom workflows requiring bespoke SLA & infrastructure.",
     price: {
-      monthly: 499,
+      monthly: 399,
       annualPerMonth: 399,
       annualTotal: 4788,
     },
