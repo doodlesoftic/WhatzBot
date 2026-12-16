@@ -16,7 +16,6 @@ import { InboxDemo } from "@/components/mockups/InboxDemo";
 import { CatalogDemo } from "@/components/mockups/CatalogDemo";
 import { CompareCalculator } from "@/components/mockups/CompareCalculator";
 import {
-  VideoTourButton,
   EcommerceScenarioCarousel,
   FinalCtaForm,
 } from "@/components/sections/HomeInteractive";
@@ -92,7 +91,6 @@ export default function HomePage() {
               >
                 {SITE.secondaryCta}
               </Link>
-              <VideoTourButton />
             </div>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-700 pt-1">
